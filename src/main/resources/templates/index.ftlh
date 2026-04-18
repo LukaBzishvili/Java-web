@@ -7,25 +7,25 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="movie-card">
-            <h1>${title}</h1>
+<div class="container">
+    <div class="movie-card">
+        <h1>${title}</h1>
 
-            <div class="movie-poster">
-                <img src="https://m.media-amazon.com/images/I/81p+xe8cbnL.jpg" alt="${movieName} Poster">
-            </div>
+        <div class="movie-poster">
+            <img src="/images/default-poster.jpg" alt="Movie Poster">
+        </div>
 
-            <h2>${movieName}</h2>
-            <p class="description">${description}</p>
+        <h2>Welcome</h2>
+        <p class="description">
+            This is a Spring Boot movie library web application built with FreeMarker, H2 database,
+            file upload, validation, logging, profiles, and REST API support.
+        </p>
 
-            <div class="details">
-                <p><span>Rating:</span> ${rating}</p>
-                <p><span>Genre:</span> ${genre}</p>
-                <p><span>Year:</span> ${year}</p>
-            </div>
-
-            <button class="watch-btn">Watch Now</button>
+        <div class="actions">
+            <a class="watch-btn" href="/movies">View Movies</a>
+            <a class="watch-btn secondary-btn" href="/movies/new">Add Movie</a>
         </div>
     </div>
+</div>
 </body>
 </html>
