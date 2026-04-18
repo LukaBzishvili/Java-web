@@ -5,68 +5,73 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #141e30, #243b55);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top, #1f2c3a, #0c1117);
   min-height: 100vh;
-  color: white;
+  color: #f1f1f1;
 }
 
 .container {
   width: 100%;
   display: flex;
   justify-content: center;
-  padding: 30px;
+  padding: 40px 20px;
 }
 
 .movie-card {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
-  padding: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  border-radius: 22px;
+  padding: 32px;
   width: 420px;
   text-align: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
 }
 
 .wide-card {
-  width: 900px;
+  width: 950px;
   max-width: 100%;
 }
 
 .movie-card h1 {
-  font-size: 32px;
+  font-size: 34px;
   margin-bottom: 20px;
   color: #ffd369;
-}
-
-.movie-poster img {
-  width: 220px;
-  max-width: 100%;
-  height: auto;
-  border-radius: 14px;
-  margin-bottom: 20px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  letter-spacing: 1px;
 }
 
 .movie-card h2 {
-  font-size: 28px;
-  margin-bottom: 15px;
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.movie-poster img {
+  width: 230px;
+  max-width: 100%;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(255, 211, 105, 0.2);
 }
 
 .description {
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.6;
-  color: #e0e0e0;
+  color: #cfcfcf;
   margin-bottom: 20px;
 }
 
-.details {
-  margin-bottom: 25px;
-}
-
 .details p {
-  margin: 10px 0;
-  font-size: 17px;
+  margin: 8px 0;
+  font-size: 16px;
 }
 
 .details span {
@@ -78,92 +83,109 @@ body {
   display: flex;
   gap: 12px;
   justify-content: center;
-  align-items: center;
   flex-wrap: wrap;
   margin-top: 20px;
 }
 
 .watch-btn {
-  background: #ffd369;
+  background: linear-gradient(135deg, #ffd369, #ffb703);
   color: #1b1b1b;
   border: none;
-  padding: 12px 28px;
-  border-radius: 10px;
-  font-size: 16px;
+  padding: 12px 26px;
+  border-radius: 12px;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: all 0.3s ease;
   text-decoration: none;
-  display: inline-block;
+  box-shadow: 0 5px 15px rgba(255, 183, 3, 0.4);
 }
 
 .watch-btn:hover {
-  background: #ffb703;
-  transform: scale(1.05);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(255, 183, 3, 0.6);
 }
 
 .secondary-btn {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
 }
 
 .movie-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
   margin-top: 25px;
 }
 
 .movie-item {
-  background: rgba(255, 255, 255, 0.08);
-  padding: 16px;
-  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 18px;
+  border-radius: 16px;
   text-align: center;
+  transition: 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.movie-item:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
 }
 
 .movie-item img {
   width: 180px;
   max-width: 100%;
-  height: auto;
   border-radius: 12px;
   margin-bottom: 12px;
 }
 
 .movie-item h2 {
-  font-size: 22px;
-  margin-bottom: 10px;
+  font-size: 20px;
+  margin-bottom: 8px;
   color: #ffd369;
 }
 
 .movie-item p {
-  margin-bottom: 8px;
-  line-height: 1.5;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #ccc;
 }
 
 .movie-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   text-align: left;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .movie-form label {
-  font-size: 15px;
-  font-weight: bold;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ddd;
 }
 
 .movie-form input,
 .movie-form textarea {
   padding: 12px;
-  border: none;
   border-radius: 10px;
-  font-size: 15px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
   outline: none;
+  transition: 0.2s ease;
+}
+
+.movie-form input:focus,
+.movie-form textarea:focus {
+  border: 1px solid #ffd369;
+  box-shadow: 0 0 8px rgba(255, 211, 105, 0.4);
 }
 
 .movie-form textarea {
@@ -172,7 +194,21 @@ body {
 }
 
 .error-message {
-  color: #ffb3b3;
-  font-size: 14px;
+  color: #ff6b6b;
+  font-size: 13px;
   margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .movie-card {
+    padding: 20px;
+  }
+
+  .movie-card h1 {
+    font-size: 26px;
+  }
+
+  .movie-card h2 {
+    font-size: 20px;
+  }
 }
