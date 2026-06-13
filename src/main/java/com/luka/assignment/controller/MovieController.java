@@ -63,17 +63,22 @@ public class MovieController {
 
         if (appProperties.isAllowFileUpload() && poster != null && !poster.isEmpty()) {
             try {
-                Path uploadPath = Paths.get("src/main/resources/static/" + appProperties.getUploadDir());
+                Path uploadPath = Paths.get(appProperties.getUploadDir()).toAbsolutePath().normalize();
                 Files.createDirectories(uploadPath);
 
                 String originalFilename = poster.getOriginalFilename();
                 String safeFileName = System.currentTimeMillis() + "_" +
-                        (originalFilename == null ? "poster.jpg" : originalFilename.replaceAll("\\s+", "_"));
+                        (originalFilename == null
+                                ? "poster.jpg"
+                                : Paths.get(originalFilename).getFileName().toString().replaceAll("\\s+", "_"));
 
-                Path filePath = uploadPath.resolve(safeFileName);
+                Path filePath = uploadPath.resolve(safeFileName).normalize();
+                if (!filePath.startsWith(uploadPath)) {
+                    throw new IOException("Invalid poster filename");
+                }
                 poster.transferTo(filePath.toFile());
 
-                posterPath = "/" + appProperties.getUploadDir() + "/" + safeFileName;
+                posterPath = "/uploads/" + safeFileName;
                 logger.info("Uploaded poster saved to {}", posterPath);
             } catch (IOException e) {
                 logger.error("Failed to upload poster", e);

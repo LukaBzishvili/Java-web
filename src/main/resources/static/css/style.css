@@ -18,6 +18,24 @@ body {
   padding: 40px 20px;
 }
 
+.language-switcher {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.language-switcher a {
+  color: #ffd369;
+  font-size: 14px;
+}
+
+.credentials {
+  color: #9ca3af;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
 .movie-card {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(14px);

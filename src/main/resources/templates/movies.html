@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Movie Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container list-page">
+    <div class="movie-card wide-card">
+        <div class="language-switcher">
+            <a th:href="@{/movies(lang='en')}">English</a>
+            <a th:href="@{/movies(lang='ka')}">ქართული</a>
+        </div>
+
+        <h1 th:text="#{movies.title}">Movie List</h1>
+
+        <div class="actions">
+            <a class="watch-btn" th:href="@{/movies/new}" th:text="#{nav.addMovie}">Add Movie</a>
+            <a class="watch-btn secondary-btn" th:href="@{/}" th:text="#{nav.home}">Home</a>
+        </div>
+
+        <p class="description" th:if="${#lists.isEmpty(movies)}" th:text="#{movies.empty}">
+            No movies found.
+        </p>
+
+        <div class="movie-grid" th:unless="${#lists.isEmpty(movies)}">
+            <div class="movie-item" th:each="movie : ${movies}">
+                <img th:src="${movie.posterPath}" th:alt="${movie.name}">
+                <h2 th:text="${movie.name}">Movie name</h2>
+                <p th:text="${movie.description}">Description</p>
+                <p><strong th:text="#{movie.genre}">Genre:</strong> <span th:text="${movie.genre}"></span></p>
+                <p><strong th:text="#{movie.year}">Year:</strong> <span th:text="${movie.year}"></span></p>
+                <p><strong th:text="#{movie.rating}">Rating:</strong> <span th:text="${movie.rating}"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

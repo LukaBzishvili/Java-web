@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Movie Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="movie-card">
+        <div class="language-switcher">
+            <a th:href="@{/(lang='en')}">English</a>
+            <a th:href="@{/(lang='ka')}">ქართული</a>
+        </div>
+
+        <h1 th:text="${title}">Movie Library</h1>
+
+        <div class="movie-poster">
+            <img th:src="@{/images/default-poster.jpg}" th:alt="#{poster.alt}">
+        </div>
+
+        <h2 th:text="#{home.welcome}">Welcome</h2>
+        <p class="description" th:text="#{home.description}">
+            A Spring Boot movie library.
+        </p>
+
+        <div class="actions">
+            <a class="watch-btn" th:href="@{/movies}" th:text="#{nav.movies}">View Movies</a>
+            <a class="watch-btn secondary-btn" th:href="@{/movies/new}" th:text="#{nav.addMovie}">Add Movie</a>
+        </div>
+
+        <p class="credentials" th:text="#{security.adminHint}">Admin credentials</p>
+    </div>
+</div>
+</body>
+</html>

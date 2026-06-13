@@ -1,6 +1,6 @@
 package com.luka.assignment.entity;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -33,7 +33,7 @@ public class Movie {
     private String posterPath;
 
     @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference
+    @JsonIgnore
     private List<Review> reviews = new ArrayList<>();
 
     public Movie() {
